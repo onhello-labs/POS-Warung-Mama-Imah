@@ -1,10 +1,6 @@
 # Kasir POS · Warung Mama Imah
 
-Aplikasi kasir (POS) untuk warung seblak: katalog dengan varian (level pedas, tipe, topping), keranjang,
-pembayaran tunai/QRIS/transfer/ojol, struk thermal 58/80 mm, stok bahan baku berbasis resep,
-pengeluaran, laporan harian/mingguan/bulanan, dan scan barcode (kamera atau scanner USB/Bluetooth).
-
-Dibangun dengan **Next.js (App Router)** dan **Tailwind CSS v4**.
+Aplikasi kasir (POS) untuk warung seblak: Dengan berbagai fitur serrbaguna untuk memperlancar operasional transaksi dalam warung
 
 ## Menjalankan
 

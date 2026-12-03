@@ -88,7 +88,7 @@ export default function VariantModal({ s }) {
       size="lg"
       title={product.name}
       sub={`${rp(priceOf(product, ch))}${product.description ? ' · ' + product.description : ''}`}
-      lead={<PTile variant size="sm">{initials(product.name)}</PTile>}
+      lead={<PTile variant size="sm" src={product.image}>{!product.image && initials(product.name)}</PTile>}
       foot={(
         <>
           <Stepper value={dr.qty} label="porsi" onDec={variant.qtyDec} onInc={variant.qtyInc} />

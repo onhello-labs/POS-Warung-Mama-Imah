@@ -195,7 +195,7 @@ export const Td = ({ right = false, className, children }) => (
 );
 
 /* ---------- produk tile ---------- */
-export const PTile = ({ variant, size = 'md', className, children }) => (
+export const PTile = ({ variant, size = 'md', src, className, children }) => (
   <div className={cn(
     'relative flex shrink-0 items-center justify-center rounded-xl font-extrabold tracking-[.5px]',
     variant ? 'bg-orange-bg text-orange' : 'bg-blue-bg text-blue',
@@ -203,7 +203,10 @@ export const PTile = ({ variant, size = 'md', className, children }) => (
     size === 'sm' && 'size-14 rounded-[14px] text-lg',
     size === 'xs' && 'size-10 rounded-[10px] text-[13px]',
     className,
-  )}>{children}</div>
+  )}>
+    {src && <img src={src} alt="" className="absolute inset-0 size-full rounded-[inherit] object-cover" />}
+    {children}
+  </div>
 );
 
 /* ---------- modal ---------- */

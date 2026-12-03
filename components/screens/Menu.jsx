@@ -8,7 +8,7 @@ import { menu, productForm as pf, toppingForm as tf } from '@/lib/actions/menu';
 import RecipeEditor from './RecipeEditor';
 import { icon } from '../icons';
 import {
-  Btn, Field, Card, Check, Chips, Lbl, FieldBlock, Form, Grid2, ListHead, GroupHead, TRow, Badge,
+  Btn, FileBtn, Field, Card, Check, Chips, Lbl, FieldBlock, Form, Grid2, ListHead, GroupHead, TRow, Badge,
   CenterBox, PageHead, PTile, Segmented, chipClass, headSegClass,
 } from '../ui';
 
@@ -47,7 +47,7 @@ function ProductList({ s }) {
           <GroupHead>{c}</GroupHead>
           {s.data.products.filter((p) => p.category === c).map((p) => (
             <TRow key={p.id} on={sel === p.id} onClick={() => menu.selectProduct(p.id)}>
-              <PTile variant={p.kind === 'variant'} size="xs">{initials(p.name)}</PTile>
+              <PTile variant={p.kind === 'variant'} size="xs" src={p.image}>{!p.image && initials(p.name)}</PTile>
               <div className="flex-1">
                 <div className="text-[13px] font-bold">{p.name}</div>
                 <div className="text-xs text-muted">
@@ -72,6 +72,19 @@ function ProductForm({ s }) {
     <Card className={formCard}>
       <Form className="max-w-[620px]">
         <h2>{f.id ? 'Ubah Produk' : 'Produk Baru'}</h2>
+        <div>
+          <Lbl>Foto produk</Lbl>
+          <div className="flex items-center gap-3">
+            <PTile variant={isVariant} src={f.image} className="size-24 text-[26px] max-sm:size-24">{!f.image && initials(f.name)}</PTile>
+            <div className="flex flex-col items-start gap-2">
+              <div className="flex flex-wrap gap-2">
+                <FileBtn onFile={pf.image}>{f.image ? 'Ganti Foto' : 'Pilih Foto'}</FileBtn>
+                {f.image && <Btn size="sm" variant="danger" onClick={pf.clearImage}>Hapus Foto</Btn>}
+              </div>
+              <div className="text-xs text-muted">Opsional. Tekan “Simpan Produk” untuk menyimpan.</div>
+            </div>
+          </div>
+        </div>
         <FieldBlock label="Nama Produk *"><Field value={f.name} onChange={(e) => pf.field('name', e.target.value)} /></FieldBlock>
         <Grid2>
           <FieldBlock label="Kategori *">

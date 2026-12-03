@@ -82,9 +82,9 @@ export function PayModal({ s }) {
         <div className={payLeft}>
           <div className="flex items-center justify-between gap-2"><div className="text-xl font-extrabold">Pembayaran</div><CloseBtn onClick={closeModal} /></div>
           <div className="rounded-2xl bg-navy px-5 py-4 text-white">
-            <div className="text-[13px] text-[#B9C6D6]">Total tagihan · {t.count} item</div>
+            <div className="text-[13px] text-[#F0CFCF]">Total tagihan · {t.count} item</div>
             <div className="my-0.5 text-[34px] font-extrabold">{rp(t.total)}</div>
-            <div className="text-xs text-[#B9C6D6]">
+            <div className="text-xs text-[#F0CFCF]">
               {ojol ? chName : orderTypeLabel(c.orderType)}{cust ? ' · ' + cust : ''}{t.discount ? ' · diskon ' + rp(t.discount) : ''}{t.ongkir ? ' · ongkir ' + rp(t.ongkir) : ''}
             </div>
           </div>

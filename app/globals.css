@@ -14,12 +14,12 @@
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  --color-navy: #0E2A47;
-  --color-navy-2: #163A61;
+  --color-navy: #800909;
+  --color-navy-2: #9C1414;
   --color-orange: #C2410C;
   --color-orange-bg: #FFF1E8;
-  --color-blue: #1D4E89;
-  --color-blue-bg: #E6EEF8;
+  --color-blue: #800909;
+  --color-blue-bg: #F8E7E7;
   --color-ok: #15803D;
   --color-ok-bg: #DCFCE7;
   --color-danger: #B91C1C;
@@ -35,7 +35,7 @@
   --color-chip: #DDE2E8;
   --color-bg: #F5F6F8;
   --color-soft: #F1F4F8;
-  --color-sel: #EEF3F9;
+  --color-sel: #FBEFEF;
   --color-head: #F7F9FB;
   --color-receipt: #E9ECF0;
 }

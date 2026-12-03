@@ -11,7 +11,7 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0E2A47',
+  themeColor: '#800909',
 };
 
 export default function RootLayout({ children }) {

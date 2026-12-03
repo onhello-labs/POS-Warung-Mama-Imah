@@ -43,7 +43,7 @@ function Rail({ s }) {
             href={sc.path}
             aria-current={on ? 'page' : undefined}
             className={cn(
-              'flex h-[60px] w-[72px] shrink-0 flex-col items-center justify-center gap-1 rounded-[14px] text-[11px] font-semibold text-[#B9C6D6] hover:bg-white/8 hover:text-white',
+              'flex h-[60px] w-[72px] shrink-0 flex-col items-center justify-center gap-1 rounded-[14px] text-[11px] font-semibold text-[#F0CFCF] hover:bg-white/8 hover:text-white',
               'max-sm:h-[54px] max-sm:w-auto max-sm:flex-[1_0_52px] max-sm:rounded-[10px] max-sm:text-[10px]',
               on && 'bg-white text-navy hover:bg-white hover:text-navy',
             )}
@@ -52,7 +52,7 @@ function Rail({ s }) {
           </Link>
         );
       })}
-      <div className="mt-auto pt-2 text-center text-[10px] leading-[1.4] text-[#8FA2B8] max-sm:hidden">Kasir<br />{biz.kasir || '-'}</div>
+      <div className="mt-auto pt-2 text-center text-[10px] leading-[1.4] text-[#DDA9A9] max-sm:hidden">Kasir<br />{biz.kasir || '-'}</div>
     </nav>
   );
 }

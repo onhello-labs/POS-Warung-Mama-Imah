@@ -32,10 +32,10 @@ function ProductCard({ p, s, ingById }) {
       type="button"
       disabled={disabled}
       onClick={() => kasir.tap(p.id)}
-      className="relative flex flex-col gap-2 rounded-2xl border border-line bg-white p-2.5 text-left hover:border-navy hover:shadow-[0_2px_0_rgba(14,42,71,.08)] disabled:border-line disabled:opacity-55 disabled:shadow-none"
+      className="relative flex flex-col gap-2 rounded-2xl border border-line bg-white p-2.5 text-left hover:border-navy hover:shadow-[0_2px_0_rgba(128,9,9,.08)] disabled:border-line disabled:opacity-55 disabled:shadow-none"
     >
-      <PTile variant={isVariant}>
-        {initials(p.name)}
+      <PTile variant={isVariant} src={p.image}>
+        {!p.image && initials(p.name)}
         {inCart > 0 && <span className="absolute right-2 top-2 flex h-[26px] min-w-[26px] items-center justify-center rounded-full bg-navy px-1.5 text-[13px] font-bold text-white">{inCart}</span>}
         {tag}
       </PTile>
