@@ -9,7 +9,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import '@/lib/state';
 import { boot } from '@/lib/boot';
 import { useAppState, getState, setState, patch } from '@/lib/core/store';
-import { bizInitials } from '@/lib/core/format';
+import { DEFAULT_LOGO } from '@/lib/ui/logo';
 import { SCREENS, screenFromPath, setRouter, goTo } from '@/lib/ui/nav';
 import { confirmYes, confirmNo } from '@/lib/ui/feedback';
 import { closeModal } from '@/lib/actions/ui';
@@ -31,9 +31,9 @@ function Rail({ s }) {
   const biz = s.data.settings.biz;
   return (
     <nav aria-label="Menu utama" className="no-scrollbar flex w-[88px] shrink-0 flex-col items-center gap-1 overflow-y-auto bg-navy py-3.5 max-sm:h-[62px] max-sm:w-full max-sm:flex-row max-sm:justify-between max-sm:gap-0.5 max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:px-1.5 max-sm:py-1">
-      <div className="mb-3 flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-[14px] bg-white text-lg font-extrabold text-orange max-sm:hidden">
+      <div className="mb-3 flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-[14px] bg-white max-sm:hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {biz.logo ? <img src={biz.logo} alt="Logo" className="size-full object-cover" /> : bizInitials(biz.name)}
+        <img src={biz.logo || DEFAULT_LOGO} alt="Logo" className="size-full object-cover" />
       </div>
       {SCREENS.map((sc) => {
         const on = s.screen === sc.id;

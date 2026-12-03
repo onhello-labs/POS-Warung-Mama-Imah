@@ -1,6 +1,7 @@
 'use client';
 /** Layar LOGIN (hanya mode online/Supabase). */
 import { login } from '@/lib/actions/login';
+import { DEFAULT_LOGO } from '@/lib/ui/logo';
 import { Btn, Card, Field, FieldBlock, Warn } from '../ui';
 
 export default function LoginScreen({ s }) {
@@ -12,7 +13,8 @@ export default function LoginScreen({ s }) {
         className="flex w-[400px] max-w-full flex-col gap-3.5 p-7"
         onSubmit={(e) => { e.preventDefault(); login.submit(); }}
       >
-        <div className="flex size-14 items-center justify-center rounded-2xl bg-orange-bg font-extrabold text-orange">POS</div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={DEFAULT_LOGO} alt="Logo" className="size-20 rounded-2xl object-cover" />
         <h1>Masuk Kasir</h1>
         <div className="text-[13px] text-muted">Pakai akun yang dibuat di Supabase. Tablet kasir dan HP owner boleh memakai akun yang sama.</div>
         <FieldBlock label="Email">

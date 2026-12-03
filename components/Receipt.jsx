@@ -1,8 +1,9 @@
 /** Struk thermal (58/80 mm) — dipakai untuk pratinjau dan cetak. */
-import { num, dateLabel, timeLabel, bizInitials } from '@/lib/core/format';
+import { num, dateLabel, timeLabel } from '@/lib/core/format';
 import { itemUnit, itemDetails } from '@/lib/domain/cart';
 import { orderTypeLabel, payLabel } from '@/lib/domain/defaults';
 import { invoiceNo, channelLabel } from '@/lib/ui/selectors';
+import { DEFAULT_LOGO } from '@/lib/ui/logo';
 import { cn } from './ui';
 
 const Row = ({ l, r, className }) => (
@@ -28,10 +29,8 @@ export default function Receipt({ biz, sale, channels = [], print = false }) {
         <div className="absolute left-1/2 top-[120px] -translate-x-1/2 -rotate-[14deg] border-2 border-danger px-3 py-0.5 text-lg font-semibold tracking-[2px] text-danger">REFUND</div>
       )}
       <div className="flex flex-col items-center gap-0.5 text-center">
-        {biz.showLogo && (biz.logo
-          // eslint-disable-next-line @next/next/no-img-element
-          ? <img className="mb-1.5 size-14 object-cover contrast-[1.2] grayscale" src={biz.logo} alt="Logo" />
-          : <div className="mb-1.5 flex size-12 items-center justify-center rounded-full border-2 border-[#111] text-base font-semibold">{bizInitials(biz.name)}</div>)}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {biz.showLogo && <img className="mb-1.5 size-14 object-cover contrast-[1.2] grayscale" src={biz.logo || DEFAULT_LOGO} alt="Logo" />}
         <div className="text-[1.25em] font-semibold uppercase">{biz.name || 'Nama Bisnis'}</div>
         {biz.address && <div className="whitespace-pre-line">{biz.address}</div>}
         {biz.phone && <div>Telp {biz.phone}</div>}

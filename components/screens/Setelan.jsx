@@ -2,8 +2,9 @@
 /** Layar PENGATURAN: profil bisnis & struk, saluran jualan, laporan WhatsApp, akun & data. */
 import { useEffect } from 'react';
 import { useAppState } from '@/lib/core/store';
-import { bizInitials, stableJson } from '@/lib/core/format';
+import { stableJson } from '@/lib/core/format';
 import { setelan, initSetelanDrafts, sampleSale } from '@/lib/actions/setelan';
+import { DEFAULT_LOGO } from '@/lib/ui/logo';
 import Receipt from '../Receipt';
 import { icon } from '../icons';
 import { Btn, FileBtn, Field, Area, Select, Card, Check, Lbl, FieldBlock, Form, Grid2, ListRow, Warn, PageHead, Segmented } from '../ui';
@@ -13,8 +14,7 @@ function ImgPicker({ b, field, label, hint }) {
     <div className="flex items-center gap-3.5">
       <div className="flex size-[84px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-dashed border-[#F0B48F] bg-orange-bg">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {b[field] ? <img src={b[field]} alt={label} className="size-full bg-white object-contain" />
-          : field === 'logo' ? <span className="text-[26px] font-extrabold text-orange">{bizInitials(b.name)}</span>
+        {b[field] || field === 'logo' ? <img src={b[field] || DEFAULT_LOGO} alt={label} className="size-full bg-white object-contain" />
           : <span className="text-xs text-muted">Belum ada</span>}
       </div>
       <Form>
