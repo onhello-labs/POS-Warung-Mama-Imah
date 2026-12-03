@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* =========================================================
+   Token desain (dipakai sebagai utility Tailwind:
+   bg-navy, text-muted, border-line, max-md:…, dst.)
+   ========================================================= */
+@theme {
+  /* Breakpoint mengikuti CSS lama: ≤640 HP, ≤900 tablet kecil, ≤1100 tablet.
+     Dipakai lewat varian max-sm: / max-md: / max-lg: */
+  --breakpoint-sm: 40.0625rem; /* 641px */
+  --breakpoint-md: 56.3125rem; /* 901px */
+  --breakpoint-lg: 68.8125rem; /* 1101px */
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-navy: #0E2A47;
+  --color-navy-2: #163A61;
+  --color-orange: #C2410C;
+  --color-orange-bg: #FFF1E8;
+  --color-blue: #1D4E89;
+  --color-blue-bg: #E6EEF8;
+  --color-ok: #15803D;
+  --color-ok-bg: #DCFCE7;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEE2E2;
+  --color-warn: #9A3412;
+  --color-warn-bg: #FFEDD5;
+  --color-wa: #128C7E;
+  --color-ink: #14202E;
+  --color-muted: #5B6675;
+  --color-line: #E4E7EC;
+  --color-line-2: #EEF0F3;
+  --color-field: #CBD3DD;
+  --color-chip: #DDE2E8;
+  --color-bg: #F5F6F8;
+  --color-soft: #F1F4F8;
+  --color-sel: #EEF3F9;
+  --color-head: #F7F9FB;
+  --color-receipt: #E9ECF0;
+}
+
+@layer base {
+  * { min-width: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  h1 { font-size: 24px; font-weight: 800; line-height: 1.2; }
+  h2 { font-size: 16px; font-weight: 800; }
+  :focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
+
+  @media (width < 40.0625rem) {
+    h1 { font-size: 20px; }
+  }
+
+  @media print {
+    body { overflow: visible; background: #fff; }
+  }
+}
+
+/* Area gulir dengan scrollbar tipis */
+@utility scroll-area {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar { width: 8px; }
+  &::-webkit-scrollbar-thumb { background: #D5DBE3; border-radius: 8px; }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
