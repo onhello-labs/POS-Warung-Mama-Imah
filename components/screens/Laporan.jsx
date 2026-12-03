@@ -121,7 +121,7 @@ export default function LaporanScreen() {
         <Stat label="Penjualan Bersih" value={rp(sum.net)} sub={`${sum.okCount} transaksi lunas`} />
         <Stat label="Pengeluaran" value={rp(sum.expense)} sub={`${expenses.length} catatan`} className="text-warn" />
         <Stat label="Laba Bersih" value={rp(sum.profit)} sub="penjualan − pengeluaran" className={sum.profit >= 0 ? 'text-ok' : 'text-danger'} />
-        <Stat label="Rata-rata / Transaksi" value={rp(sum.avg)} sub={`diskon ${rp(sum.discount)} · ongkir ${rp(sum.ongkir)}`} />
+        <Stat label="Rata-rata / Transaksi" value={rp(sum.avg)} sub={`diskon ${rp(sum.discount)}`} />
         <Stat label="Refund" value={sum.refund ? '-' + rp(sum.refund) : 'Rp0'} sub={`${sum.refundCount} transaksi`} className={sum.refund ? 'text-danger' : ''} />
       </div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-3 max-sm:grid-cols-1">

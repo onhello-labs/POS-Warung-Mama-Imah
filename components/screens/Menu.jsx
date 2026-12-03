@@ -22,8 +22,8 @@ function PriceInputs({ prices, channels, onChange }) {
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2.5">
       {channels.map((c) => (
-        <FieldBlock key={c.id} label={c.label + (c.id === 'warung' ? ' *' : '')}>
-          <Field inputMode="numeric" placeholder={c.id === 'warung' ? '0' : 'sama dgn warung'}
+        <FieldBlock key={c.id} label="Harga jual *">
+          <Field inputMode="numeric" placeholder={'0'}
             value={prices[c.id] === '' || prices[c.id] == null ? '' : num(prices[c.id])}
             onChange={(e) => onChange(c.id, e.target.value)} />
         </FieldBlock>
@@ -93,7 +93,7 @@ function ProductForm({ s }) {
           </FieldBlock>
           <FieldBlock label="Deskripsi"><Field value={f.description} placeholder="opsional" onChange={(e) => pf.field('description', e.target.value)} /></FieldBlock>
         </Grid2>
-        <div><Lbl>Harga per saluran (Rp)</Lbl><PriceInputs prices={f.prices} channels={s.data.settings.channels} onChange={pf.price} /></div>
+        <div><Lbl>Harga (Rp)</Lbl><PriceInputs prices={f.prices} channels={s.data.settings.channels} onChange={pf.price} /></div>
         <Check checked={isVariant} onChange={pf.variant}>Seblak / pakai varian (level pedas, tipe &amp; topping)</Check>
         {isVariant && <Check className="pl-[30px]" checked={f.custom} onChange={(v) => pf.check('custom', v)}>Isian pilih sendiri (harga = dasar + isian)</Check>}
         {!isVariant && (
@@ -145,7 +145,7 @@ function ToppingTab({ s }) {
           <Form className="max-w-[620px]">
             <h2>{f.id ? 'Ubah Topping' : 'Topping Baru'}</h2>
             <FieldBlock label="Nama *"><Field value={f.name} onChange={(e) => tf.field('name', e.target.value)} /></FieldBlock>
-            <div><Lbl>Harga per saluran (Rp)</Lbl><PriceInputs prices={f.prices} channels={s.data.settings.channels} onChange={tf.price} /></div>
+            <div><Lbl>Harga (Rp)</Lbl><PriceInputs prices={f.prices} channels={s.data.settings.channels} onChange={tf.price} /></div>
             <Check checked={f.popular} onChange={tf.popular}>Populer (tampil juga di seblak biasa)</Check>
             <div className="text-xs text-muted">Seblak “Pilih Sendiri” selalu menampilkan semua topping.</div>
             <RecipeEditor scope="tf" rows={f.recipe} ingredients={s.data.ingredients} />
@@ -188,7 +188,7 @@ export default function MenuScreen() {
   const tab = s.menu.tab;
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 px-6 pb-7 pt-5 max-md:overflow-y-auto max-md:p-4">
-      <PageHead title="Kelola Menu" sub="Harga per saluran, barcode, resep bahan, topping, dan tipe seblak.">
+      <PageHead title="Kelola Menu" sub="Harga, barcode, resep bahan, topping, dan tipe seblak.">
         <Segmented items={TABS} value={tab} onChange={menu.tab} className={headSegClass} />
       </PageHead>
       {tab === 'produk' && <div className={twoPane}><ProductList s={s} /><ProductForm s={s} /></div>}

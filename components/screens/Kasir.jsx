@@ -146,7 +146,7 @@ function Cart({ s }) {
   const channels = activeChannels(s);
   const isEmpty = !c.lines.length;
   const custLabel = !isWarung ? 'Pesanan' : c.orderType === 'dine' ? 'Meja' : 'Nama';
-  const custPh = !isWarung ? 'Nama / no. pesanan ojol' : c.orderType === 'dine' ? 'No. meja / nama pelanggan' : c.orderType === 'deliv' ? 'Nama & alamat singkat' : 'Nama pelanggan';
+  const custPh = !isWarung ? 'Nama / no. pesanan ojol' : c.orderType === 'dine' ? 'No. meja / nama pelanggan' : 'Nama pelanggan';
   const cloudOffline = s.mode === 'cloud' && !s.online;
 
   return (
@@ -199,12 +199,6 @@ function Cart({ s }) {
                 value={c.discVal ? (c.discType === 'pct' ? c.discVal : num(c.discVal)) : ''} onChange={(e) => kasir.discVal(e.target.value)} />
             </span>
           </div>
-          {isWarung && c.orderType === 'deliv' && (
-            <div className="flex items-center justify-between gap-2 text-sm text-muted">
-              <span>Ongkir</span>
-              <input className={numIn} inputMode="numeric" aria-label="Ongkos kirim" placeholder="0" value={c.ongkir ? num(c.ongkir) : ''} onChange={(e) => kasir.ongkir(e.target.value)} />
-            </div>
-          )}
           <div className="flex items-center justify-between gap-2 text-[19px] font-extrabold text-ink"><span>Total</span><span>{rp(t.total)}</span></div>
           {cloudOffline && (
             <div className="flex items-start gap-2 rounded-[10px] bg-[#FFF7ED] px-3 py-2.5 text-[13px] font-semibold text-warn">{icon.wifiOff(16)} Tidak ada internet. Transaksi belum bisa disimpan.</div>

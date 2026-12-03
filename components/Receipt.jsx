@@ -38,8 +38,9 @@ export default function Receipt({ biz, sale, channels = [], print = false }) {
       <Hr />
       <Row l={invoiceNo(sale)} r={'Antrian ' + sale.queue} />
       <div>{dateLabel(sale.ts)} {timeLabel(sale.ts)}</div>
-      <Row l={isOjol ? channelLabel(channels, sale.channel) : orderTypeLabel(sale.order_type)} r={sale.customer || ''} />
+      <div>{isOjol ? channelLabel(channels, sale.channel) : orderTypeLabel(sale.order_type)}</div>
       {sale.kasir && <div>Kasir: {sale.kasir}</div>}
+      {sale.customer && <div>Pemesan: {sale.customer}</div>}
       <Hr />
       {(sale.items || []).map((i, idx) => (
         <div key={idx} className="mb-2">
@@ -58,6 +59,14 @@ export default function Receipt({ biz, sale, channels = [], print = false }) {
       {sale.method === 'cash' && <Row l="Kembali" r={num(sale.change)} />}
       <Hr />
       <div className="whitespace-pre-line text-center">{biz.footer || ''}</div>
+      {/* Kredit pembuat: sengaja ditulis tetap, tidak ikut pengaturan */}
+      <Hr />
+      <div className="text-center">
+        <div>Created by :</div>
+        <div>@onhello.labs on ig</div>
+        <div>onhello.labs@gmail.com</div>
+        <div>Contact For Business</div>
+      </div>
     </div>
   );
 }

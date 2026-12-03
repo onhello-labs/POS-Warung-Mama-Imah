@@ -60,27 +60,6 @@ function BizSection({ s }) {
   );
 }
 
-function ChannelSection({ s }) {
-  return (
-    <Card pad as="section">
-      <Form>
-        <h2>Saluran Jualan</h2>
-        <div className="text-[13px] text-muted">Harga tiap produk bisa dibedakan per saluran di halaman Menu.</div>
-        {s.data.settings.channels.map((c) => (
-          <label key={c.id} className="flex min-h-8 cursor-pointer items-center gap-2.5 text-sm font-semibold">
-            <input type="checkbox" className="size-5 shrink-0 accent-navy" checked={!!c.active} disabled={c.id === 'warung'}
-              onChange={(e) => setelan.channelActive(c.id, e.target.checked)} />
-            {/* Disimpan saat kolom ditinggalkan (seperti event "change" versi lama) */}
-            <Field key={c.label} small className="flex-1" aria-label="Nama saluran" defaultValue={c.label}
-              onBlur={(e) => setelan.channelLabel(c.id, e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
-          </label>
-        ))}
-      </Form>
-    </Card>
-  );
-}
-
 function ReportSection({ s }) {
   const r = s.setelan.report;
   const clean = stableJson(r) === stableJson(s.data.settings.report);
@@ -162,7 +141,7 @@ export default function SetelanScreen() {
         <PageHead title="Pengaturan" />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(340px,1fr))] items-start gap-4">
           <BizSection s={s} />
-          <Form><ReportSection s={s} /><ChannelSection s={s} /><AccountSection s={s} /></Form>
+          <Form><ReportSection s={s} /><AccountSection s={s} /></Form>
         </div>
       </div>
       <aside className="flex w-[380px] shrink-0 flex-col border-l border-line bg-receipt max-lg:hidden">
