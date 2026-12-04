@@ -5,7 +5,7 @@ import { rp, num, dateLabel, initials } from '@/lib/core/format';
 import { ORDER_TYPES } from '@/lib/domain/defaults';
 import { qtyInCart, priceOf, itemDetails } from '@/lib/domain/cart';
 import { remainingStock, portionsLeft } from '@/lib/domain/inventory';
-import { totalsOf, activeChannels, categoriesOf } from '@/lib/ui/selectors';
+import { totalsOf, activeChannels, allCategories } from '@/lib/ui/selectors';
 import { kasir } from '@/lib/actions/kasir';
 import { pay, held } from '@/lib/actions/pay';
 import { icon } from '../icons';
@@ -56,7 +56,7 @@ function Catalog({ s }) {
   const { cat, q } = s.kasir;
   const query = q.trim().toLowerCase();
   const products = s.data.products;
-  const cats = categoriesOf(products);
+  const cats = allCategories(s).filter((c) => products.some((p) => p.category === c));
   const ingById = new Map(s.data.ingredients.map((i) => [i.id, i]));
   const match = (p) => !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query) || (p.barcode || '') === query;
   const chipItems = [{ id: 'all', label: 'Semua', count: products.length }, ...cats.map((c) => ({ id: c, label: c, count: products.filter((p) => p.category === c).length }))];
