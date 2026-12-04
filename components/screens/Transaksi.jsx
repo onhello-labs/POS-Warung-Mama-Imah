@@ -1,4 +1,8 @@
 'use client';
+/*
+ * PERUBAHAN:
+ * - Menampilkan label "Diproses" pada transaksi yang masih dimasak di dapur.
+ */
 /** Layar RIWAYAT TRANSAKSI: daftar per tanggal, struk, refund, cetak ulang. */
 import { useEffect } from 'react';
 import { useAppState, getState, patch } from '@/lib/core/store';
@@ -7,6 +11,7 @@ import { payLabel } from '@/lib/domain/defaults';
 import { onTableChange } from '@/lib/data/repo';
 import { invoiceNo, channelLabel } from '@/lib/ui/selectors';
 import { trx, loadTrx } from '@/lib/actions/trx';
+import { isInProcess } from '@/lib/domain/kitchen';
 import Receipt from '../Receipt';
 import { icon } from '../icons';
 import { Btn, Field, SearchBox, GroupHead, TRow, Badge, Empty, EmptyText, CenterBox, PageHead } from '../ui';
@@ -56,6 +61,7 @@ export default function TransaksiScreen() {
                   {timeLabel(t.ts)} · {invoiceNo(t)} · {t.channel !== 'warung' ? channelLabel(channels, t.channel) : payLabel(t.method)}{t.customer ? ' · ' + t.customer : ''}
                 </div>
               </div>
+              {isInProcess(t) && <Badge tone="warn">Diproses</Badge>}
               {t.status === 'refund' ? <Badge tone="bad">Refund</Badge> : <Badge>Lunas</Badge>}
             </TRow>
           ))}

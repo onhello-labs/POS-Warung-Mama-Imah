@@ -1,4 +1,9 @@
 'use client';
+/*
+ * PERUBAHAN:
+ * - Mendaftarkan modal "dapur" (DapurModal) di daftar MODALS.
+ * - Warna banner mode demo memakai token bg-warn-soft.
+ */
 /**
  * Kerangka aplikasi: navigasi (rail), banner status, layar aktif (route), modal,
  * toast/konfirmasi, dan area cetak.
@@ -21,10 +26,11 @@ import LoginScreen from './screens/Login';
 import VariantModal from './screens/VariantModal';
 import { PayModal, DoneModal, HeldModal } from './screens/PayModals';
 import { StockMoveModal, IngFormModal } from './screens/Stok';
+import DapurModal from './screens/DapurModal';
 
 const MODALS = {
   variant: VariantModal, pay: PayModal, done: DoneModal, held: HeldModal,
-  stockMove: StockMoveModal, ingForm: IngFormModal,
+  stockMove: StockMoveModal, ingForm: IngFormModal, dapur: DapurModal,
 };
 
 function Rail({ s }) {
@@ -65,7 +71,7 @@ function Banners({ s }) {
         <div className={cn(base, 'bg-danger text-white')}>{icon.wifiOff(16)} Tidak ada koneksi internet. Kasir berhenti sampai internet kembali.</div>
       )}
       {s.mode === 'demo' && (
-        <div className={cn(base, 'bg-[#FFF7ED] text-warn')}>Mode demo — data hanya di browser ini. <LinkBtn onClick={() => goTo('setelan')}>Lihat pengaturan</LinkBtn></div>
+        <div className={cn(base, 'bg-warn-soft text-warn')}>Mode demo — data hanya di browser ini. <LinkBtn onClick={() => goTo('setelan')}>Lihat pengaturan</LinkBtn></div>
       )}
     </>
   );

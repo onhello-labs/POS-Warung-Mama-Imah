@@ -1,10 +1,16 @@
 'use client';
+/*
+ * PERUBAHAN:
+ * - Tab baru "Per Kategori" (KategoriTab): status stok tiap produk, dikelompokkan per kategori.
+ * - Bahan yang menipis sekarang berwarna kuning, yang habis merah.
+ */
 /** Layar STOK: bahan baku, produk jadi, dan riwayat pergerakan stok (+ modalnya). */
 import { useEffect } from 'react';
 import { useAppState, getState } from '@/lib/core/store';
 import { qtyFmt, decimal, dateLabel, timeLabel } from '@/lib/core/format';
 import { UNITS } from '@/lib/domain/defaults';
-import { lowIngredients } from '@/lib/domain/inventory';
+import { lowIngredients, stockByCategory, STOCK_STATUS, LOW_STOCK } from '@/lib/domain/inventory';
+import { allCategories } from '@/lib/ui/selectors';
 import { onTableChange } from '@/lib/data/repo';
 import { stok, stockMove, ing, loadMoves, findStockTarget } from '@/lib/actions/stok';
 import { icon } from '../icons';
@@ -13,7 +19,10 @@ import {
   Table, THead, Th, Tr, Td, cn, headSegClass,
 } from '../ui';
 
-const TABS = [{ id: 'bahan', label: 'Bahan Baku' }, { id: 'produk', label: 'Produk Jadi' }, { id: 'riwayat', label: 'Riwayat' }];
+const TABS = [
+  { id: 'kategori', label: 'Per Kategori' }, { id: 'bahan', label: 'Bahan Baku' },
+  { id: 'produk', label: 'Produk Jadi' }, { id: 'riwayat', label: 'Riwayat' },
+];
 const REASON = { sale: 'Terjual', refund: 'Refund', restock: 'Barang masuk', adjust: 'Koreksi' };
 const tabCard = 'scroll-area flex-1';
 
@@ -24,6 +33,75 @@ const Actions = ({ kind, id }) => (
     {kind === 'ingredient' && <Btn size="sm" square aria-label="Ubah" onClick={() => ing.edit(id)}>{icon.edit(16)}</Btn>}
   </div>
 );
+
+/* ---------- status stok per kategori ---------- */
+const SOURCE_LABEL = { product: 'Stok produk', recipe: 'Bahan resep' };
+const STATUS_ORDER = ['out', 'low', 'ok', 'none', 'inactive'];
+
+const StatusBadge = ({ status }) => <Badge tone={status.tone}>{status.label}</Badge>;
+
+function remainingText(status) {
+  if (status.left == null) return '—';
+  return (status.source === 'recipe' ? '± ' : '') + qtyFmt(status.left) + ' ' + status.unit;
+}
+
+/** Ringkasan di kepala kartu: "2 Habis · 1 Menipis · 5 Aman" */
+function CategorySummary({ counts }) {
+  const keys = STATUS_ORDER.filter((k) => counts[k]);
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      {keys.map((k) => <Badge key={k} tone={STOCK_STATUS[k].tone}>{counts[k]} {STOCK_STATUS[k].label}</Badge>)}
+    </div>
+  );
+}
+
+/** Status keseluruhan kategori: ikut status terburuk produknya. */
+function overallStatus(counts) {
+  if (counts.out) return { tone: 'bad', label: 'Perlu restok' };
+  if (counts.low) return { tone: 'warn', label: 'Sebagian menipis' };
+  if (counts.ok) return { tone: 'ok', label: 'Stok aman' };
+  return { tone: 'muted', label: 'Tidak dilacak' };
+}
+
+function KategoriTab({ s }) {
+  const groups = stockByCategory(s.data.products, s.data.ingredients, allCategories(s));
+  if (!groups.length) return <Card className={tabCard}><EmptyText>Belum ada produk.</EmptyText></Card>;
+  return (
+    <div className="scroll-area flex flex-1 flex-col gap-4">
+      {groups.map(({ category, rows, counts }) => {
+        const overall = overallStatus(counts);
+        return (
+          <Card key={category} className="shrink-0 overflow-hidden">
+            <ListHead className="static flex-wrap">
+              <div className="flex items-center gap-2.5">
+                <h2>{category}</h2>
+                <span className="text-xs text-muted">{rows.length} produk</span>
+                <Badge tone={overall.tone}>{overall.label}</Badge>
+              </div>
+              <CategorySummary counts={counts} />
+            </ListHead>
+            <Table>
+              <THead><Th>Produk</Th><Th>Sumber stok</Th><Th right>Sisa</Th><Th>Status</Th></THead>
+              <tbody>
+                {rows.map(({ product: p, status }) => (
+                  <Tr key={p.id}>
+                    <Td className="font-bold">{p.name}</Td>
+                    <Td className="text-muted">{SOURCE_LABEL[status.source] || '—'}</Td>
+                    <Td right className={cn('whitespace-nowrap', status.key === 'out' && 'font-bold text-danger', status.key === 'low' && 'font-bold text-warn')}>{remainingText(status)}</Td>
+                    <Td><StatusBadge status={status} /></Td>
+                  </Tr>
+                ))}
+              </tbody>
+            </Table>
+          </Card>
+        );
+      })}
+      <div className="pb-2 text-xs text-muted">
+        Menipis = sisa ≤ {LOW_STOCK} pcs / porsi. Produk berresep dihitung dari stok bahan baku (perkiraan porsi yang masih bisa dibuat).
+      </div>
+    </div>
+  );
+}
 
 function BahanTab({ s }) {
   const list = s.data.ingredients;
@@ -43,7 +121,7 @@ function BahanTab({ s }) {
                 <Td className="font-bold">{i.name}</Td>
                 <Td right className="whitespace-nowrap">{qtyFmt(i.stock)} {i.unit}</Td>
                 <Td right className="whitespace-nowrap text-muted">{qtyFmt(i.min_stock)} {i.unit}</Td>
-                <Td>{low.has(i.id) ? <Badge tone="bad">{Number(i.stock) <= 0 ? 'Habis' : 'Menipis'}</Badge> : <Badge>Aman</Badge>}</Td>
+                <Td>{!low.has(i.id) ? <Badge>Aman</Badge> : Number(i.stock) <= 0 ? <Badge tone="bad">Habis</Badge> : <Badge tone="warn">Menipis</Badge>}</Td>
                 <Td><Actions kind="ingredient" id={i.id} /></Td>
               </Tr>
             ))}
@@ -121,6 +199,7 @@ export default function StokScreen() {
       <PageHead title="Stok" sub="Bahan baku berkurang otomatis sesuai resep. Produk jadi berkurang per pcs terjual.">
         <Segmented items={TABS} value={tab} onChange={stok.tab} className={headSegClass} />
       </PageHead>
+      {tab === 'kategori' && <KategoriTab s={s} />}
       {tab === 'bahan' && <BahanTab s={s} />}
       {tab === 'produk' && <ProdukTab s={s} />}
       {tab === 'riwayat' && <RiwayatTab s={s} />}

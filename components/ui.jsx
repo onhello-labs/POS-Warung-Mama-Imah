@@ -1,3 +1,9 @@
+/*
+ * PERUBAHAN:
+ * - Badge punya tone tambahan: warn, info, muted (daftarnya di BADGE_TONE) dan menerima className.
+ * - CloseBtn menerima className supaya posisinya bisa diatur.
+ * - Warn memakai token warna tema.
+ */
 /** Komponen UI dasar (tombol, chip, field, kartu, modal, …) dalam Tailwind. */
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -139,12 +145,19 @@ export const Card = ({ pad = false, className, as: Tag = 'div', ...props }) => (
 
 export const CardHead = ({ className, ...props }) => <div className={cn('mb-3 flex items-baseline justify-between gap-2', className)} {...props} />;
 
-export const Badge = ({ tone = 'ok', children }) => (
-  <span className={cn('whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-bold', tone === 'ok' ? 'bg-ok-bg text-[#166534]' : 'bg-danger-bg text-danger')}>{children}</span>
+const BADGE_TONE = {
+  ok: 'bg-ok-bg text-ok-ink',
+  bad: 'bg-danger-bg text-danger',
+  warn: 'bg-warn-bg text-warn',
+  info: 'bg-sel text-navy',
+  muted: 'bg-soft text-muted',
+};
+export const Badge = ({ tone = 'ok', className, children }) => (
+  <span className={cn('whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-bold', BADGE_TONE[tone] || BADGE_TONE.ok, className)}>{children}</span>
 );
 
 export const Warn = ({ className, children }) => (
-  <div className={cn('flex items-start gap-2 rounded-[10px] bg-[#FFF7ED] px-3 py-2.5 font-semibold text-warn', className)}>{children}</div>
+  <div className={cn('flex items-start gap-2 rounded-[10px] bg-warn-soft px-3 py-2.5 font-semibold text-warn', className)}>{children}</div>
 );
 
 export const ListHead = ({ className, ...props }) => (
@@ -226,8 +239,8 @@ const DIALOG_SIZE = {
   lg: 'h-[min(760px,100%)] w-[780px]',
 };
 
-export const CloseBtn = ({ onClick }) => (
-  <Btn variant="soft" square aria-label="Tutup" onClick={onClick}>{icon.close()}</Btn>
+export const CloseBtn = ({ onClick, className }) => (
+  <Btn variant="soft" square aria-label="Tutup" className={className} onClick={onClick}>{icon.close()}</Btn>
 );
 
 export function Modal({ title, sub, lead, foot, size, onClose = closeModal, children }) {

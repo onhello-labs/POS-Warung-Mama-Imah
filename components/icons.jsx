@@ -1,3 +1,7 @@
+/*
+ * PERUBAHAN:
+ * - Menambah ikon "kitchen" (mangkuk) untuk fitur dapur.
+ */
 /** Ikon SVG inline (stroke mengikuti warna teks). Pemakaian: {icon.trash(18)} */
 const Svg = ({ size = 20, sw = 1.8, children, ...rest }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw}
@@ -28,6 +32,7 @@ export const icon = {
   right: (s = 18) => <Svg size={s} sw={2}><path d="M9 5l7 7-7 7" /></Svg>,
   logout: (s = 18) => <Svg size={s}><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11" /></Svg>,
   wifiOff: (s = 18) => <Svg size={s}><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-2.3-1.6M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5" /><circle cx="12" cy="20" r="1" /></Svg>,
+  kitchen: (s = 18) => <Svg size={s}><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z" /><path d="M2 11h20M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3" /></Svg>,
   alert: (s = 18) => <Svg size={s}><path d="M12 3 2 20h20z" /><path d="M12 10v4M12 17h.01" /></Svg>,
   chili: (key) => (
     <svg key={key} width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
