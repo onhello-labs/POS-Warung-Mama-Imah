@@ -1,3 +1,8 @@
+/*
+ * PERUBAHAN:
+ * - Warna baru di @theme: danger-soft, warn-soft, ok-ink (pengganti kode hex yang ditulis langsung).
+ * - Animasi baru: animate-pop, animate-bump, animate-float-up (tombol uang cepat) dan animate-check-in (ceklis berhasil).
+ */
 @import "tailwindcss";
 
 /* =========================================================
@@ -38,6 +43,35 @@
   --color-sel: #FBEFEF;
   --color-head: #F7F9FB;
   --color-receipt: #E9ECF0;
+  --color-danger-soft: #FFF7F7;
+  --color-warn-soft: #FFF7ED;
+  --color-ok-ink: #166534;
+
+  /* Animasi: animate-pop, animate-bump, animate-float-up, animate-check-in */
+  --animate-pop: pop 260ms ease-out;
+  --animate-bump: bump 260ms ease-out;
+  --animate-float-up: float-up 750ms ease-out forwards;
+  --animate-check-in: check-in 480ms cubic-bezier(.34, 1.56, .64, 1) both;
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    35% { transform: scale(.9); }
+    70% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  @keyframes bump {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  @keyframes float-up {
+    0% { opacity: 0; transform: translate(-50%, 4px) scale(.85); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -38px) scale(1.05); }
+  }
+  @keyframes check-in {
+    0% { opacity: 0; transform: scale(.3); }
+    100% { opacity: 1; transform: scale(1); }
+  }
 }
 
 @layer base {
