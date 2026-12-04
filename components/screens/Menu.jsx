@@ -3,16 +3,16 @@
 import { useAppState } from '@/lib/core/store';
 import { rp, num, initials } from '@/lib/core/format';
 import { priceOf } from '@/lib/domain/cart';
-import { categoriesOf } from '@/lib/ui/selectors';
+import { allCategories } from '@/lib/ui/selectors';
 import { menu, productForm as pf, toppingForm as tf } from '@/lib/actions/menu';
 import RecipeEditor from './RecipeEditor';
 import { icon } from '../icons';
 import {
-  Btn, FileBtn, Field, Card, Check, Chips, Lbl, FieldBlock, Form, Grid2, ListHead, GroupHead, TRow, Badge,
+  Btn, FileBtn, Field, Card, Check, Chips, Lbl, FieldBlock, Form, Grid2, ListHead, Select, GroupHead, TRow, Badge,
   CenterBox, PageHead, PTile, Segmented, chipClass, headSegClass,
 } from '../ui';
 
-const TABS = [{ id: 'produk', label: 'Produk' }, { id: 'topping', label: 'Topping / Isian' }, { id: 'tipe', label: 'Tipe Seblak' }];
+const TABS = [{ id: 'produk', label: 'Produk' }, { id: 'kategori', label: 'Kategori' }, { id: 'topping', label: 'Topping / Isian' }, { id: 'tipe', label: 'Tipe Seblak' }];
 
 const twoPane = 'flex min-h-0 flex-1 gap-4 max-md:flex-col max-md:overflow-y-auto';
 const listCard = 'scroll-area min-h-0 w-[420px] shrink-0 max-lg:w-[340px] max-md:max-h-[45vh] max-md:w-full';
@@ -37,15 +37,21 @@ const Placeholder = ({ children }) => (
 );
 
 function ProductList({ s }) {
-  const cats = categoriesOf(s.data.products);
+  const cats = allCategories(s);
   const sel = s.menu.productForm && s.menu.productForm.id;
   return (
     <Card className={listCard}>
-      <ListHead><b>{s.data.products.length} produk</b><Btn size="sm" onClick={menu.newProduct}>{icon.plus(16)}Produk Baru</Btn></ListHead>
-      {cats.map((c) => (
+      <ListHead><b>{s.data.products.length} produk</b><Btn size="sm" onClick={() => menu.newProduct()}>{icon.plus(16)}Produk Baru</Btn></ListHead>
+      {cats.map((c) => {
+        const list = s.data.products.filter((p) => p.category === c);
+        return (
         <div key={c}>
-          <GroupHead>{c}</GroupHead>
-          {s.data.products.filter((p) => p.category === c).map((p) => (
+          <GroupHead className="flex items-center justify-between gap-2">
+            <span>{c}</span>
+            <button type="button" className="text-xs font-bold normal-case tracking-normal text-navy hover:underline" onClick={() => menu.newProduct(c)}>+ Tambah produk</button>
+          </GroupHead>
+          {!list.length && <div className="px-4 py-3 text-xs text-muted">Belum ada produk di kategori ini.</div>}
+          {list.map((p) => (
             <TRow key={p.id} on={sel === p.id} onClick={() => menu.selectProduct(p.id)}>
               <PTile variant={p.kind === 'variant'} size="xs" src={p.image}>{!p.image && initials(p.name)}</PTile>
               <div className="flex-1">
@@ -58,7 +64,8 @@ function ProductList({ s }) {
             </TRow>
           ))}
         </div>
-      ))}
+        );
+      })}
     </Card>
   );
 }
@@ -66,7 +73,7 @@ function ProductList({ s }) {
 function ProductForm({ s }) {
   const f = s.menu.productForm;
   if (!f) return <Placeholder>Pilih produk untuk diubah,<br />atau tekan “Produk Baru”.</Placeholder>;
-  const cats = categoriesOf(s.data.products);
+  const cats = allCategories(s);
   const isVariant = f.kind === 'variant';
   return (
     <Card className={formCard}>
@@ -88,8 +95,10 @@ function ProductForm({ s }) {
         <FieldBlock label="Nama Produk *"><Field value={f.name} onChange={(e) => pf.field('name', e.target.value)} /></FieldBlock>
         <Grid2>
           <FieldBlock label="Kategori *">
-            <Field list="cat-list" value={f.category} onChange={(e) => pf.field('category', e.target.value)} />
-            <datalist id="cat-list">{cats.map((c) => <option key={c} value={c} />)}</datalist>
+            <Select value={f.category} onChange={(e) => pf.field('category', e.target.value)}>
+              {!cats.includes(f.category) && <option value={f.category}>{f.category || 'Pilih kategori'}</option>}
+              {cats.map((c) => <option key={c} value={c}>{c}</option>)}
+            </Select>
           </FieldBlock>
           <FieldBlock label="Deskripsi"><Field value={f.description} placeholder="opsional" onChange={(e) => pf.field('description', e.target.value)} /></FieldBlock>
         </Grid2>
@@ -161,6 +170,39 @@ function ToppingTab({ s }) {
   );
 }
 
+function KategoriTab({ s }) {
+  const value = s.menu.newCategory || '';
+  return (
+    <Card pad>
+      <Form className="max-w-[640px]">
+        <div className="text-[13px] text-muted">Kategori mengelompokkan menu di Kasir. Ketik di kolom nama untuk menggantinya.</div>
+        <div className="flex items-center gap-2">
+          <Field className="flex-1" value={value} placeholder="Nama kategori baru, mis. Makanan Berat"
+            onChange={(e) => menu.newCategory(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') menu.addCategory(); }} />
+          <Btn variant="primary" onClick={menu.addCategory} disabled={!value.trim()}>Tambah</Btn>
+        </div>
+        {allCategories(s).map((c) => {
+          const count = s.data.products.filter((p) => p.category === c).length;
+          return (
+            <div key={c} className="flex items-center gap-2.5">
+              <Field className="flex-1" aria-label={`Nama kategori ${c}`} defaultValue={c}
+                onBlur={async (e) => {
+                  const input = e.currentTarget;
+                  await menu.renameCategory(c, input.value);
+                  input.value = c; // bila berhasil, baris ini sudah diganti baris bernama baru
+                }}
+                onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
+              <span className="w-20 text-right text-[13px] text-muted">{count} produk</span>
+              <Btn onClick={() => menu.newProductIn(c)} title={`Tambah produk ke ${c}`}>{icon.plus(16)}Produk</Btn>
+              <Btn variant="danger" onClick={() => menu.removeCategory(c)}>Hapus</Btn>
+            </div>
+          );
+        })}
+      </Form>
+    </Card>
+  );
+}
+
 function TipeTab({ s }) {
   return (
     <Card pad>
@@ -192,6 +234,7 @@ export default function MenuScreen() {
         <Segmented items={TABS} value={tab} onChange={menu.tab} className={headSegClass} />
       </PageHead>
       {tab === 'produk' && <div className={twoPane}><ProductList s={s} /><ProductForm s={s} /></div>}
+      {tab === 'kategori' && <KategoriTab s={s} />}
       {tab === 'topping' && <ToppingTab s={s} />}
       {tab === 'tipe' && <TipeTab s={s} />}
     </div>
