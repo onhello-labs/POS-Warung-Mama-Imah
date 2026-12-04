@@ -15,13 +15,13 @@ export default function Feedback({ ui }) {
             className={cn(dialogClass, 'w-[460px] gap-3.5 p-6 max-sm:h-auto max-sm:w-[calc(100%-24px)] max-sm:rounded-[18px]')}
           >
             <div className="text-xl font-extrabold">{c.title}</div>
-            {c.text && <div className="text-sm leading-normal text-muted">{c.text}</div>}
+            {c.text && <div className="whitespace-pre-line text-sm leading-normal text-muted">{c.text}</div>}
             {c.input && (
               <Field autoFocus value={c.value} placeholder={c.input.placeholder || ''} onChange={(e) => confirmInput(e.target.value)} />
             )}
             <div className="flex justify-end gap-2.5">
-              <Btn onClick={confirmNo}>Batal</Btn>
-              <Btn variant={c.danger ? 'dangerSolid' : 'primary'} onClick={confirmYes} autoFocus={!c.input}>{c.ok}</Btn>
+              <Btn onClick={confirmNo} autoFocus={c.focusCancel}>{c.cancel}</Btn>
+              <Btn variant={c.danger ? 'dangerSolid' : 'primary'} onClick={confirmYes} autoFocus={!c.input && !c.focusCancel}>{c.ok}</Btn>
             </div>
           </div>
         </Backdrop>
