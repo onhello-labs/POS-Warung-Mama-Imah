@@ -1,3 +1,8 @@
+/*
+ * PERUBAHAN:
+ * - Kertas struk dipisah jadi komponen Paper, dipakai juga oleh struk dapur.
+ * - Row, Hr, dan orderLabel di-export supaya bisa dipakai file lain.
+ */
 /** Struk thermal (58/80 mm) — dipakai untuk pratinjau dan cetak. */
 import { num, dateLabel, timeLabel } from '@/lib/core/format';
 import { itemUnit, itemDetails } from '@/lib/domain/cart';
@@ -6,25 +11,35 @@ import { invoiceNo, channelLabel } from '@/lib/ui/selectors';
 import { DEFAULT_LOGO } from '@/lib/ui/logo';
 import { cn } from './ui';
 
-const Row = ({ l, r, className }) => (
+export const Row = ({ l, r, className }) => (
   <div className={cn('flex justify-between gap-2', className)}><span>{l}</span><span className="text-right">{r}</span></div>
 );
-const Hr = () => <div className="my-2.5 border-t border-dashed border-[#111]" />;
+export const Hr = () => <div className="my-2.5 border-t border-dashed border-[#111]" />;
 
-export default function Receipt({ biz, sale, channels = [], print = false }) {
-  const width = print ? (biz.paper === '80' ? '76mm' : '54mm') : (biz.paper === '80' ? '300px' : '232px');
-  const fontSize = biz.paper === '80' ? 12 : 11;
-  const count = (sale.items || []).reduce((a, i) => a + Number(i.qty), 0);
-  const isOjol = sale.channel && sale.channel !== 'warung';
-
+/** Kertas thermal 58/80 mm: lebar layar (pratinjau) atau mm (cetak). */
+export function Paper({ biz, print = false, children }) {
+  const wide = biz.paper === '80';
+  const width = print ? (wide ? '76mm' : '54mm') : (wide ? '300px' : '232px');
   return (
     <div
       className={cn(
         'relative shrink-0 bg-white px-3.5 pb-[22px] pt-[18px] font-mono leading-[1.45] text-[#111] shadow-[0_1px_3px_rgba(15,23,42,.12)]',
         print && 'px-[1mm] py-0 shadow-none',
       )}
-      style={{ width, fontSize }}
-    >
+      style={{ width, fontSize: wide ? 12 : 11 }}
+    >{children}</div>
+  );
+}
+
+/** Baris "Makan di tempat" / nama saluran */
+export const orderLabel = (sale, channels) =>
+  (sale.channel && sale.channel !== 'warung' ? channelLabel(channels, sale.channel) : orderTypeLabel(sale.order_type));
+
+export default function Receipt({ biz, sale, channels = [], print = false }) {
+  const count = (sale.items || []).reduce((a, i) => a + Number(i.qty), 0);
+
+  return (
+    <Paper biz={biz} print={print}>
       {sale.status === 'refund' && (
         <div className="absolute left-1/2 top-[120px] -translate-x-1/2 -rotate-[14deg] border-2 border-danger px-3 py-0.5 text-lg font-semibold tracking-[2px] text-danger">REFUND</div>
       )}
@@ -38,7 +53,7 @@ export default function Receipt({ biz, sale, channels = [], print = false }) {
       <Hr />
       <Row l={invoiceNo(sale)} r={'Antrian ' + sale.queue} />
       <div>{dateLabel(sale.ts)} {timeLabel(sale.ts)}</div>
-      <div>{isOjol ? channelLabel(channels, sale.channel) : orderTypeLabel(sale.order_type)}</div>
+      <div>{orderLabel(sale, channels)}</div>
       {sale.kasir && <div>Kasir: {sale.kasir}</div>}
       {sale.customer && <div>Pemesan: {sale.customer}</div>}
       <Hr />
@@ -67,6 +82,6 @@ export default function Receipt({ biz, sale, channels = [], print = false }) {
         <div>onhello.labs@gmail.com</div>
         <div>Contact For Business</div>
       </div>
-    </div>
+    </Paper>
   );
 }
