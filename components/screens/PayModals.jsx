@@ -1,7 +1,7 @@
 'use client';
 /*
  * PERUBAHAN:
- * - Keypad: tombol angka lebih besar, lebar maksimal 340px (tidak melebar ke samping).
+ * - Keypad: tombol angka besar, mengisi penuh lebar dan tinggi panel kalkulator.
  * - CashButton / CashPanel: uang cepat Uang pas, 10rb, 50rb, 100rb (tiap klik menambah) dengan animasi,
  * - plus "Ulangi dari nol".
  * - Tombol silang dipindah ke pojok kanan atas modal.
@@ -33,11 +33,11 @@ const shortRp = (v) => (v % 1000 ? num(v) : num(v / 1000) + 'rb');
 
 const KEYPAD = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', 'del'];
 
-/** Kalkulator: ukuran tombol tetap (tidak melebar ke samping) dan muat di panel. */
+/** Kalkulator: tombol mengisi seluruh ruang panel (lebar & tinggi). */
 function Keypad() {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-3">
-      <div className="grid w-full max-w-[340px] grid-cols-3 gap-3">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-4 gap-3">
         {KEYPAD.map((k) => (
           <button
             key={k}
@@ -45,7 +45,7 @@ function Keypad() {
             aria-label={k === 'del' ? 'Hapus angka' : k}
             onClick={() => pay.key(k)}
             className={cn(
-              'flex aspect-[4/3] items-center justify-center rounded-2xl border border-line bg-white text-[28px] font-bold text-ink',
+              'flex min-h-0 items-center justify-center rounded-2xl border border-line bg-white text-[40px] font-bold text-ink max-md:h-20',
               'shadow-[0_1px_0_rgba(15,23,42,.06)] transition-transform hover:bg-soft active:scale-95 motion-reduce:transition-none',
               k === 'del' && 'text-danger',
             )}
