@@ -1,8 +1,4 @@
 'use client';
-/*
- * PERUBAHAN:
- * - Menampilkan label "Diproses" pada transaksi yang masih dimasak di dapur.
- */
 /** Layar RIWAYAT TRANSAKSI: daftar per tanggal, struk, refund, cetak ulang. */
 import { useEffect } from 'react';
 import { useAppState, getState, patch } from '@/lib/core/store';

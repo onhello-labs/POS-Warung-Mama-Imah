@@ -1,7 +1,3 @@
-/*
- * PERUBAHAN:
- * - Menambah ikon "kitchen" (mangkuk) untuk fitur dapur.
- */
 /** Ikon SVG inline (stroke mengikuti warna teks). Pemakaian: {icon.trash(18)} */
 const Svg = ({ size = 20, sw = 1.8, children, ...rest }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw}

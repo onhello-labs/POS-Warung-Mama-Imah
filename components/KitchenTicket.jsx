@@ -1,7 +1,3 @@
-/*
- * PERUBAHAN:
- * - FILE BARU: struk dapur (nomor antrian besar, hanya item seblak, tanpa harga).
- */
 /** Struk DAPUR: hanya item seblak yang perlu dimasak, tanpa harga, keterangan dibuat besar. */
 import { dateLabel, timeLabel } from '@/lib/core/format';
 import { itemDetails } from '@/lib/domain/cart';

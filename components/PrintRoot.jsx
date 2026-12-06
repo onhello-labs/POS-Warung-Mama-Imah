@@ -1,8 +1,4 @@
 'use client';
-/*
- * PERUBAHAN:
- * - Menambah jenis cetak "kitchen" untuk struk dapur (KitchenTicket).
- */
 /** Isi yang dicetak (struk / label barcode). Tersembunyi di layar, tampil hanya saat print. */
 import Receipt from './Receipt';
 import KitchenTicket from './KitchenTicket';

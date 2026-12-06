@@ -1,9 +1,3 @@
-/*
- * PERUBAHAN:
- * - Badge punya tone tambahan: warn, info, muted (daftarnya di BADGE_TONE) dan menerima className.
- * - CloseBtn menerima className supaya posisinya bisa diatur.
- * - Warn memakai token warna tema.
- */
 /** Komponen UI dasar (tombol, chip, field, kartu, modal, …) dalam Tailwind. */
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';

@@ -1,8 +1,3 @@
-/*
- * PERUBAHAN:
- * - Kertas struk dipisah jadi komponen Paper, dipakai juga oleh struk dapur.
- * - Row, Hr, dan orderLabel di-export supaya bisa dipakai file lain.
- */
 /** Struk thermal (58/80 mm) — dipakai untuk pratinjau dan cetak. */
 import { num, dateLabel, timeLabel } from '@/lib/core/format';
 import { itemUnit, itemDetails } from '@/lib/domain/cart';

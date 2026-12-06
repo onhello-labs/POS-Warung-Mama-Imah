@@ -1,9 +1,4 @@
 'use client';
-/*
- * PERUBAHAN:
- * - Mendaftarkan modal "dapur" (DapurModal) di daftar MODALS.
- * - Warna banner mode demo memakai token bg-warn-soft.
- */
 /**
  * Kerangka aplikasi: navigasi (rail), banner status, layar aktif (route), modal,
  * toast/konfirmasi, dan area cetak.

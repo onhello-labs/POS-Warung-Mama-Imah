@@ -1,8 +1,3 @@
-/*
- * PERUBAHAN:
- * - Warna baru di @theme: danger-soft, warn-soft, ok-ink (pengganti kode hex yang ditulis langsung).
- * - Animasi baru: animate-pop, animate-bump, animate-float-up (tombol uang cepat) dan animate-check-in (ceklis berhasil).
- */
 @import "tailwindcss";
 
 /* =========================================================

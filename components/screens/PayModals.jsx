@@ -1,13 +1,4 @@
 'use client';
-/*
- * PERUBAHAN:
- * - Keypad: tombol angka besar, mengisi penuh lebar dan tinggi panel kalkulator.
- * - CashButton / CashPanel: uang cepat Uang pas, 10rb, 50rb, 100rb (tiap klik menambah) dengan animasi,
- * - plus "Ulangi dari nol".
- * - Tombol silang dipindah ke pojok kanan atas modal.
- * - DoneModal: ceklis di tengah dan lebih besar; ada info dapur dan tombol "Cetak Struk Dapur".
- * - Dipecah jadi komponen kecil: BillSummary, QrisInfo, TransferInfo, OjolInfo, SummaryRow, HeldRow.
- */
 /** Modal pembayaran, "pembayaran berhasil", dan pesanan tersimpan. */
 import { useEffect, useState } from 'react';
 import { rp, num, timeLabel } from '@/lib/core/format';

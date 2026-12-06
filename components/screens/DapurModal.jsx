@@ -1,8 +1,4 @@
 'use client';
-/*
- * PERUBAHAN:
- * - FILE BARU: daftar pesanan dapur, dengan tombol "Struk Dapur" dan "Selesai".
- */
 /** Modal PESANAN DAPUR: seblak yang sedang diproses, cetak struk dapur, tandai selesai. */
 import { timeLabel } from '@/lib/core/format';
 import { itemDetails } from '@/lib/domain/cart';

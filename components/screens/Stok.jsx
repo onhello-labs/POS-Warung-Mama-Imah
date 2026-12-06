@@ -1,9 +1,4 @@
 'use client';
-/*
- * PERUBAHAN:
- * - Tab baru "Per Kategori" (KategoriTab): status stok tiap produk, dikelompokkan per kategori.
- * - Bahan yang menipis sekarang berwarna kuning, yang habis merah.
- */
 /** Layar STOK: bahan baku, produk jadi, dan riwayat pergerakan stok (+ modalnya). */
 import { useEffect } from 'react';
 import { useAppState, getState } from '@/lib/core/store';
