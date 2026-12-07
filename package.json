@@ -5,20 +5,29 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:pull": "drizzle-kit pull",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "@zxing/library": "^0.23.0",
     "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
     "jsbarcode": "^3.12.3",
     "next": "^16.5.0",
+    "postgres": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "drizzle-kit": "^0.31.11",
     "tailwindcss": "^4.3.5"
   }
 }
